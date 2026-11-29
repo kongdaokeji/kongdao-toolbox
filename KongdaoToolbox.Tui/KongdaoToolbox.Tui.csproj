@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <AssemblyName>图吧工具箱TUI兼容版</AssemblyName>
+    <Version>1.9.5</Version>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>annotations</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PublishAot>true</PublishAot>
+    <ILLinkTreatWarningsAsErrors>true</ILLinkTreatWarningsAsErrors>
+    <IlcTreatWarningsAsErrors>true</IlcTreatWarningsAsErrors>
+    <CetCompat>false</CetCompat>
+    <Platforms>x64;ARM64;AnyCPU</Platforms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 编译器 / NativeAOT runtime pack / 普通 runtime pack 三者必须与
+         runner SDK 内嵌版本一致（8.0.x latest band 当前 = 34）：
+         钉旧版会触发「Overriding System.Private.CoreLib.dll」冲突。
+         runner 的 8.0.x band 升级时同步上调这三个版本。 -->
+    <KnownILCompilerPack Update="Microsoft.DotNet.ILCompiler" ILCompilerPackVersion="8.0.34" />
+    <KnownRuntimePack Update="Microsoft.NETCore.App.Runtime.NativeAOT" RuntimePackVersion="8.0.34" />
+    <KnownRuntimePack Update="Microsoft.NETCore.App.Runtime" RuntimePackVersion="8.0.34" />
+    <PackageReference Include="Spectre.Console" Version="0.57.2" />
+    <Compile Include="..\KongdaoToolbox.WinUI3\Services\FurMarkLaunchPath.cs" Link="Services\FurMarkLaunchPath.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\Shared\*.cs" Link="Storage\%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
