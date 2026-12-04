@@ -1,0 +1,79 @@
+(11:57:41:821)	FurMark 2.10.2.0 (build: Oct 22 2025@12:39:49)
+(11:57:41:821)	(c)2007-2025 Geeks3D
+(11:57:41:821)	homepage: https://www.geeks3d.com/furmark/
+(11:57:41:821)	discord server : https://geeks3d.com/discord/
+(11:57:41:821)	FurMark (GeeXLab engine) initialization...
+(11:57:41:821)	command line: furmark.exe --gpuinfo 
+(11:57:41:821)	FurMark home directory: C:\Users\luolan\Desktop\kongdaotoolbox\KongdaoToolbox.WinUI3\Tools\烤鸡工具\FurMark_win64\
+(11:57:41:821)	[stb] STB image loader. Supported formats: *.JPEG, *.PNG, *.TGA, *.BMP, *.PSD, *.GIF, *.HDR, *.PIC
+(11:57:41:821)	[tinyexr] EXR image loader.
+(11:57:41:821)	[lib3ds] Lib3ds loader (core plugin).
+(11:57:41:821)	[ObjLoaderV1] OBJ 3D loader (core plugin).
+(11:57:41:821)	[ObjLoaderV2] OBJ loader based on Tiny OBJ Loader (core plugin).
+(11:57:41:821)	[STL] STL (StereoLithography) 3D loader (core plugin).
+(11:57:41:822)	[glTF] glTF 3D loader (core plugin).
+(11:57:41:822)	[SQLite3] SQLite3 version 3.50.4
+(11:57:41:822)	GraphX Core 0.60.1.0 (codename: Dirac) initialization ok.
+(11:57:41:822)	Windows version: Windows 11 build 26300
+(11:57:41:822)	HW platform type: PC
+(11:57:41:822)	SW platform type: Windows 64-bit
+(11:57:41:824)	[GpuMonitor] Operating system detected: Windows 11 build 26300
+(11:57:41:884)	[GpuMonitor] Intel - num adapters: 1 
+(11:57:41:885)	[GpuMonitor]       - driver version: 32.0.101.8974
+(11:57:41:885)	[GpuMonitor]       - firmware version: 26.0.61
+(11:57:41:885)	[GpuMonitor]       - frequency: 2500
+(11:57:41:885)	[GpuMonitor]       - GPU configuration:
+(11:57:41:885)	[GpuMonitor]       -   Intel(R) Arc(TM) B390 GPU
+(11:57:41:885)	[GpuMonitor]       -   6 Xe cores
+(11:57:41:885)	[GpuMonitor]       -   96 EUs
+(11:57:41:885)	[GpuMonitor]       -   2 slices / 6 sub slices per slice / 8 EUs per sub slice
+(11:57:41:885)	[GpuMonitor]       -   768 ALUs
+(11:57:41:885)	[GpuMonitor]       -   6 ray tracing cores
+(11:57:41:885)	[GpuMonitor]       - Resizable bar: supported: NO
+(11:57:41:885)	[GpuMonitor]       - ctlEnumMemoryModules - MemoryHandlerCount: 1
+(11:57:42:258)	[GpuMonitor]       - VRAM type: _UNKNOWN_
+(11:57:42:258)	[GpuMonitor]       - VRAM size: 18413 MB
+(11:57:42:334)	[GpuMonitor] Num GPUs detected: 3
+(11:57:42:334)	[GpuMonitor] > GPU0
+(11:57:42:334)	[GpuMonitor]   - name: Intel(R) Arc(TM) B390 GPU
+(11:57:42:334)	[GpuMonitor]   - PCI codes: 0x8086-0xB080
+(11:57:42:334)	[GpuMonitor]   - Bus ID: 0
+(11:57:42:334)	[GpuMonitor]   - VBIOS: 26.0.61
+(11:57:42:334)	[GpuMonitor]   - driver: 32.0.101.8974
+(11:57:42:334)	[GpuMonitor] > GPU1
+(11:57:42:334)	[GpuMonitor]   - name: IddDesk Device
+(11:57:42:334)	[GpuMonitor]   - PCI codes: 0xDFD4-0x110D5559
+(11:57:42:334)	[GpuMonitor]   - driver: 25.0.0.5 (10-28-2025)
+(11:57:42:334)	[GpuMonitor] > GPU2
+(11:57:42:334)	[GpuMonitor]   - name: GameViewer Virtual Display Adapter
+(11:57:42:334)	[GpuMonitor]   - PCI codes: 0x1002E-0xDEC2
+(11:57:42:334)	[GpuMonitor]   - driver: 15.6.5.199 (2-28-2026)
+(11:57:42:335)	[Vulkan2] Vulkan renderer plugin (Windows, Linux)
+(11:57:42:350)	[Vulkan2] instance API version: 4198400 (Vulkan 1.1)
+(11:57:42:394)	[Vulkan2] [ GPU 0 ]--------------------------------------
+(11:57:42:394)	[Vulkan2] - name: Intel(R) Arc(TM) B390 GPU
+(11:57:42:394)	[Vulkan2] - PCI-ID: 8086-B080
+(11:57:42:394)	[Vulkan2] - Vulkan API version: 1.4.356
+(11:57:42:394)	[Vulkan2] - Device extensions: 165
+(11:57:42:420)	FurMark (GeeXLab engine) started ok.
+(11:57:42:420)	system DPI: 96
+(11:57:42:489)	[ GPU info ]
+(11:57:42:489)	GPU 0:
+(11:57:42:489)	- deviceID: 8086-B080
+(11:57:42:489)	- bios: 26.0.61
+(11:57:42:489)	- config (cores/TMUs/ROPs): 768 / 0 / 0
+(11:57:42:489)	- raytracing cores: 6
+(11:57:42:489)	- memory: 18413MB
+(11:57:42:490)	- core boost clock: 2500 MHz
+(11:57:42:490)	- driver: 32.0.101.8974
+(11:57:42:490)	GPU 1:
+(11:57:42:490)	- deviceID: DFD4-110D5559
+(11:57:42:490)	- config (cores/TMUs/ROPs): 0 / 0 / 0
+(11:57:42:490)	- driver: 25.0.0.5 (10-28-2025)
+(11:57:42:490)	GPU 2:
+(11:57:42:490)	- deviceID: 1002E-DEC2
+(11:57:42:490)	- config (cores/TMUs/ROPs): 0 / 0 / 0
+(11:57:42:490)	- driver: 15.6.5.199 (2-28-2026)
+(11:57:42:518)	FurMark (GeeXLab engine) is shutting down...
+(11:57:42:556)	GraphX Core stopped ok.
+(11:57:42:556)	FurMark (GeeXLab engine) shutdown ok.

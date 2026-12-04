@@ -1,0 +1,55 @@
+=== 外链总数(去重): 188 ===
+  ✗ [nonnumeric port: '{port}'] http://+:{port}/`，请求路由没有认证。下载路径、JSON  (SECURITY-AUDIT-2026-11-03.md)
+  ✗ [nonnumeric port: '7890`）后重试。'] http://127.0.0.1:7890`）后重试。  (plugins/KongdaoTools.MacOSInstaller/README.md)
+  ✗ [nonnumeric port: '8787`。'] http://localhost:8787`。  (brand-ranking-worker/README.md)
+  ✗ [404] http://schemas.microsoft.com/winfx/2006/xaml  (KongdaoToolbox.WinUI3/Assets/AiAgent/kongdao-plugin/SKILL.md)
+  ✗ [404] http://schemas.microsoft.com/winfx/2006/xaml  (插件开发文档.md)
+  ✗ [404] http://schemas.microsoft.com/winfx/2006/xaml/presentation  (KongdaoToolbox.WinUI3/Assets/AiAgent/kongdao-plugin/SKILL.md)
+  ✗ [404] http://schemas.microsoft.com/winfx/2006/xaml/presentation  (插件开发文档.md)
+  ✗ ['ascii' codec can't encode cha] https://+:18765/`，端口冲突自动  (AGENTS.md)
+  ✗ ['latin-1' codec can't encode c] https://api.uupdump.net`，仓库  (AGENTS.md)
+  ✗ [<urlopen error [SSL: CERTIFICA] https://arxiv.org/abs/2610.41432  (third_party/HybridComputerUse/README.md)
+  ✗ [<urlopen error [Errno 11001] g] https://df.nexbox.top`  (plugins/KongdaoTools.NexBoxSkin/README.md)
+  ✗ [<urlopen error [SSL: CERTIFICA] https://example.com  (KongdaoToolbox.WinUI3/Assets/AiAgent/kongdao-canvas/SKILL.md)
+  ✗ [<urlopen error [SSL: CERTIFICA] https://example.com/project  (KongdaoToolbox.WinUI3/Assets/AiAgent/kongdao-plugin/SKILL.md)
+  ✗ [<urlopen error [SSL: CERTIFICA] https://example.com/project  (插件开发文档.md)
+  ✗ ['ascii' codec can't encode cha] https://gitcode.com/kongdaokeji/tubatoolr/releases/download/12/opencode.zip`（与  (AI助手交付说明.md)
+  ✗ ['ascii' codec can't encode cha] https://github.com/Xocio/Campfire）  (THIRD-PARTY-NOTICES.md)
+  ✗ [404] https://kongdaokeji.top/dev/builtin-tools.html  (CONTRIBUTING.md)
+  ✗ [404] https://kongdaokeji.top/dev/plugin  (CONTRIBUTING.md)
+  ✗ [404] https://kongdaokeji.top/dev/plugin  (KongdaoToolbox.PluginSdk/README.md)
+  ✗ [404] https://kongdaokeji.top/dev/plugin  (README.md)
+  ✗ [404] https://kongdaokeji.top/dev/plugin  (README_EN.md)
+  ✗ [404] https://msdl.microsoft.com/download/symbols`  (CLI工具使用文档.md)
+  ✗ ['latin-1' codec can't encode c] https://rt.kongdaokeji.top（客户端默认已接入）。  (brand-ranking-worker/README.md)
+  ✗ [<urlopen error [SSL: UNEXPECTE] https://stats.kongdaokeji.top/  (telemetry-dashboard/README.md)
+  ✗ [400] https://update.code.visualstudio.com/${code_version%%-*}/linux-deb-x64/stable  (third_party/HybridComputerUse/scripts/images/osworld/README.md)
+  ✗ [400] https://www.nuget.org/packages/<PackageId  (KongdaoToolbox.WinUI3/Assets/AiAgent/kongdao-plugin/SKILL.md)
+  ✗ [400] https://www.nuget.org/packages/<PackageId  (插件开发文档.md)
+  ✗ ['ascii' codec can't encode cha] https://www.nuget.org/packages/<你的PackageId  (KongdaoToolbox.WinUI3/Assets/AiAgent/kongdao-plugin/SKILL.md)
+  ✗ [404] https://www.nuget.org/packages/manage/upload  (KongdaoToolbox.WinUI3/Assets/AiAgent/kongdao-plugin/SKILL.md)
+  ✗ [404] https://www.nuget.org/packages/manage/upload  (插件开发文档.md)
+异常外链: 30
+=== 相对链接: 89 ===
+  ✗ .github/pull_request_template.md -> CONTRIBUTING.md
+  ✗ AI助手交付说明.md -> artifacts/agent-shell-design-qa.md
+  ✗ third_party/HybridComputerUse/AGENTS.md -> docs/OSWORLD.md
+  ✗ third_party/HybridComputerUse/CONTRIBUTING.md -> docs/MCP.md
+  ✗ third_party/HybridComputerUse/CONTRIBUTING.md -> docs/OSWORLD.md
+  ✗ third_party/HybridComputerUse/CONTRIBUTING.md -> docs/PLATFORMS.md
+  ✗ third_party/HybridComputerUse/CONTRIBUTING.md -> docs/ARCHITECTURE.md
+  ✗ third_party/HybridComputerUse/CONTRIBUTING.md -> docs/OSWORLD.md
+  ✗ third_party/HybridComputerUse/README.md -> docs/README.md
+  ✗ third_party/HybridComputerUse/README.md -> docs/PLATFORMS.md
+  ✗ third_party/HybridComputerUse/README.md -> docs/MCP.md
+  ✗ third_party/HybridComputerUse/README.md -> docs/CODE.md
+  ✗ third_party/HybridComputerUse/README.md -> docs/README.md
+  ✗ third_party/HybridComputerUse/README.md -> docs/MCP.md
+  ✗ third_party/HybridComputerUse/README.md -> docs/CODE.md
+  ✗ third_party/HybridComputerUse/README.md -> docs/PLATFORMS.md
+  ✗ third_party/HybridComputerUse/README.md -> docs/OSWORLD.md
+  ✗ third_party/HybridComputerUse/README.md -> docs/ARCHITECTURE.md
+  ✗ third_party/HybridComputerUse/README.md -> docs/CODE.md
+  ✗ third_party/HybridComputerUse/README.md -> docs/OSWORLD.md
+  ✗ third_party/HybridComputerUse/SECURITY.md -> docs/OSWORLD.md
+相对链接缺失: 21
