@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1942" height="809" viewBox="0 0 1942 809" role="img" aria-label="Kongdao Toolbox">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0C1A2B"/><stop offset="1" stop-color="#050C15"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.30" r="0.5">
+      <stop offset="0" stop-color="#61B5EF" stop-opacity="0.45"/><stop offset="1" stop-color="#61B5EF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#050C15" stop-opacity="1"/><stop offset="0.55" stop-color="#050C15" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1942" height="809" fill="url(#bg)"/>
+  <rect width="1942" height="809" fill="url(#glow)"/>
+  <line x1="1380" y1="640" x2="1520" y2="809" stroke="#61B5EF" stroke-opacity="0.10"/><line x1="1470" y1="640" x2="1554" y2="809" stroke="#61B5EF" stroke-opacity="0.10"/><line x1="1560" y1="640" x2="1588" y2="809" stroke="#61B5EF" stroke-opacity="0.10"/><line x1="1650" y1="640" x2="1622" y2="809" stroke="#61B5EF" stroke-opacity="0.10"/><line x1="1740" y1="640" x2="1656" y2="809" stroke="#61B5EF" stroke-opacity="0.10"/><line x1="1830" y1="640" x2="1690" y2="809" stroke="#61B5EF" stroke-opacity="0.10"/><line x1="1920" y1="640" x2="1724" y2="809" stroke="#61B5EF" stroke-opacity="0.10"/><line x1="2010" y1="640" x2="1758" y2="809" stroke="#61B5EF" stroke-opacity="0.10"/>
+  <path d="M 1050 809 Q 1500 620 1942 560" stroke="#61B5EF" stroke-opacity="0.35" stroke-width="3" fill="none"/>
+  <path d="M 1120 809 Q 1540 660 1942 640" stroke="#61B5EF" stroke-opacity="0.22" stroke-width="2" fill="none"/>
+  <g transform="rotate(-4 1385 225)">
+      <rect x="1150" y="120" width="470" height="210" rx="18" fill="#1B304A" fill-opacity="0.72" stroke="#CFEAFC" stroke-opacity="0.35"/>
+      <rect x="1186" y="146" width="150" height="12" rx="6" fill="#61B5EF" fill-opacity="0.85"/>
+      <rect x="1186" y="176" width="258" height="9" rx="4" fill="#FFFFFF" fill-opacity="0.28"/>
+      <rect x="1186" y="200" width="197" height="9" rx="4" fill="#FFFFFF" fill-opacity="0.20"/>
+      <rect x="1186" y="224" width="225" height="9" rx="4" fill="#FFFFFF" fill-opacity="0.14"/>
+    </g><g transform="rotate(5 1520 475)">
+      <rect x="1260" y="360" width="520" height="230" rx="18" fill="#1B304A" fill-opacity="0.72" stroke="#CFEAFC" stroke-opacity="0.35"/>
+      <rect x="1296" y="386" width="166" height="12" rx="6" fill="#61B5EF" fill-opacity="0.85"/>
+      <rect x="1296" y="416" width="286" height="9" rx="4" fill="#FFFFFF" fill-opacity="0.28"/>
+      <rect x="1296" y="440" width="218" height="9" rx="4" fill="#FFFFFF" fill-opacity="0.20"/>
+      <rect x="1296" y="464" width="249" height="9" rx="4" fill="#FFFFFF" fill-opacity="0.14"/>
+    </g><g transform="rotate(-7 1220 520)">
+      <rect x="1010" y="430" width="420" height="180" rx="18" fill="#1B304A" fill-opacity="0.72" stroke="#CFEAFC" stroke-opacity="0.35"/>
+      <rect x="1046" y="456" width="134" height="12" rx="6" fill="#61B5EF" fill-opacity="0.85"/>
+      <rect x="1046" y="486" width="231" height="9" rx="4" fill="#FFFFFF" fill-opacity="0.28"/>
+      <rect x="1046" y="510" width="176" height="9" rx="4" fill="#FFFFFF" fill-opacity="0.20"/>
+      <rect x="1046" y="534" width="201" height="9" rx="4" fill="#FFFFFF" fill-opacity="0.14"/>
+    </g>
+  <rect width="1250" height="809" fill="url(#fade)"/>
+  <text x="120" y="300" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="64" font-weight="700" fill="#E9F2FB">Kongdao Toolbox</text>
+  <text x="122" y="368" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="26" fill="#8FB8D8">Health checks for your PC and the everyday fixes in between.</text>
+  <text x="122" y="440" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="20" fill="#61B5EF">Hardware · Benchmarks · Maintenance · Local AI</text>
+</svg>

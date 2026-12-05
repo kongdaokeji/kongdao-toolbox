@@ -1,0 +1,467 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Window
+    x:Class="KongdaoToolbox.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:KongdaoToolbox"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="空岛图吧工具箱"
+    xmlns:controls="using:KongdaoToolbox.Controls"
+    xmlns:l="using:WinUI3Localizer"
+    mc:Ignorable="d">
+
+    <Grid x:Name="RootGrid" PointerPressed="RootGrid_PointerPressed">
+        <Grid.Resources>
+            <local:IconPathToVisibilityConverter x:Key="IconPathToVisibility" />
+        </Grid.Resources>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid x:Name="SplashOverlay"
+              Grid.RowSpan="3"
+              HorizontalAlignment="Stretch"
+              VerticalAlignment="Stretch"
+              Background="#FF03040A"
+              Canvas.ZIndex="9999"
+              RenderTransformOrigin="0.5,0.5">
+            <Grid.RenderTransform>
+                <ScaleTransform />
+            </Grid.RenderTransform>
+            <!-- 启动封面静帧：直接采用动态封面首帧截图，纯 XAML Image 零延迟渲染，
+                 与 WebView2 动态版视觉 1:1。封面就绪后本层撤下，观感为「封面开始动」。 -->
+            <Grid x:Name="SplashStill" Background="#FF03040A">
+                <Image Source="ms-appx:///Assets/Splash/splash-still.jpg"
+                       Stretch="UniformToFill"
+                       HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                       AutomationProperties.Name="启动封面" />
+            </Grid>
+            <!-- 原生启动内容：封面未就绪时的降级路径，平时保持 Collapsed -->
+            <Grid x:Name="SplashCore"
+                  HorizontalAlignment="Center" VerticalAlignment="Center" RowSpacing="20"
+                  Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- 启动页 Logo 直接用高分位图（600×600 缩放到 96），颜色由图标自身承载：
+                     不再垫 AccentFillColorDefaultBrush 方块（那圈蓝色底就是用户看到的「蓝边」），
+                     也不要退回 .ico —— WinUI 的 Image 解码 ico 时会挑小尺寸帧再放大，边缘发糊。 -->
+                <Image
+                    Width="96"
+                    Height="96"
+                    Source="ms-appx:///Assets/AppLogo.png"
+                    Stretch="Uniform"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center" />
+
+                <StackPanel Grid.Row="1" HorizontalAlignment="Center" Spacing="4">
+                    <TextBlock
+                        FontSize="28"
+                        FontWeight="Bold"
+                        HorizontalAlignment="Center"
+                        l:Uids.Uid="MainWindow_SplashTitle"
+                        Text="空岛图吧工具箱" />
+                    <TextBlock
+                        FontSize="12"
+                        HorizontalAlignment="Center"
+                        Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                        x:Name="SplashStatusText"
+                        l:Uids.Uid="MainWindow_SplashStatus"
+                        Text="正在初始化..." />
+                    <TextBlock
+                        x:Name="SplashFestivalText"
+                        FontSize="12"
+                        HorizontalAlignment="Center"
+                        Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                        TextWrapping="Wrap"
+                        Visibility="Collapsed" />
+                </StackPanel>
+
+                <ProgressBar
+                    x:Name="SplashProgress"
+                    Grid.Row="2"
+                    Width="200"
+                    IsIndeterminate="True"
+                    HorizontalAlignment="Center" />
+
+                <TextBlock
+                    x:Name="SplashVersionText"
+                    Grid.Row="3"
+                    FontSize="12"
+                    HorizontalAlignment="Center"
+                    Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+            </Grid>
+
+            <!-- WebView2 承载的启动封面（登陆器同款）：必须是 SplashOverlay 的最后一个子元素
+                 （XAML 同层后声明者在上），否则会被静帧/原生启动内容盖住 -->
+            <Grid x:Name="SplashCoverHost" Visibility="Collapsed" />
+        </Grid>
+
+        <!-- 拖动/直通区域由代码显式刷新（MainWindow.RefreshTitleBarDragRegions）。
+             官方 AutoRefreshDragRegions 会在「每个布局帧」重算并写入非客户区，
+             窗口拖拽或拖边缩放时随每个布局 pass 重复触发，是最直接的掉帧来源；
+             本标题栏的内容变化点只有标签条、搜索框、动作按钮和标题文字，可以精确控制。 -->
+        <!-- 主题底图：整窗铺底（必须早于压暗层与所有面板，否则会被盖住看不见） -->
+        <Image x:Name="BackgroundImg"
+               Grid.RowSpan="3" Grid.ColumnSpan="2"
+               Stretch="UniformToFill"
+               HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+               IsHitTestVisible="False" />
+
+        <!-- 整窗主题压暗层：玻璃面板后面的底必须足够深，白字才有对比度。
+             放在 TitleBar 之前 = 覆盖标题栏/侧栏/内容区，但压在所有面板之下；
+             45% 深蓝（#07111C）叠在主题底图上：底图能透出来，白字仍在 8:1 以上（实测）。 -->
+        <Rectangle Grid.RowSpan="3" Grid.ColumnSpan="2"
+                   Fill="#7307111C" IsHitTestVisible="False"
+                   HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+
+        <TitleBar
+            x:Name="AppTitleBar"
+            Title="空岛图吧工具箱"
+            FontWeight="SemiBold"
+            BackRequested="TitleBar_BackRequested"
+            IsBackButtonVisible="True"
+            IsPaneToggleButtonVisible="True"
+            PaneToggleRequested="TitleBar_PaneToggleRequested">
+            <TitleBar.Resources>
+                <!-- TitleBar 默认把 Content 居中；内容宽于可用列宽时会向两侧溢出，
+                     右侧溢出会压到系统的标题按钮上（Issue #262）。改为横向拉伸，
+                     内容只会从左侧起始、宽度由可用空间决定。 -->
+                <HorizontalAlignment x:Key="TitleBarContentHorizontalAlignment">Stretch</HorizontalAlignment>
+            </TitleBar.Resources>
+            <TitleBar.IconSource>
+                <ImageIconSource ImageSource="ms-appx:///Assets/AppIcon.ico" />
+            </TitleBar.IconSource>
+            <TitleBar.Content>
+                <!-- 内容必须始终收在标题栏 Content 列宽内：TitleBar 会把每个交互控件的
+                     布局矩形原样登记成「直通区域」（不做裁剪），一旦溢出到右侧就会连
+                     最小拖拽区和最小化/最大化/关闭按钮一起吃掉。实际宽度由
+                     TitleBarContent_SizeChanged 按列宽收放搜索框与右侧按钮。 -->
+                <Grid
+                    x:Name="TitleBarContent"
+                    VerticalAlignment="Center"
+                    SizeChanged="TitleBarContent_SizeChanged"
+                    TitleBar.IsDragRegion="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- 资源管理器式多标签条：占用标题栏左侧，新建 / 关闭 / 重排由 TabView 自带。
+                         两列布局 = 标签条 ｜ 右侧面板（贴右）+ 中间剩余空白（整段都能拖动窗口）。
+                         右侧面板固定在最右边，不受标签数量影响：开更多标签时标签条只会借用中间的
+                         空白（上限与最小拖拽区见 TitleBarLayout），搜索/教程/下载不会被推着走。
+                         每个标签各持一个 Frame，内容区在 NavigationView.Content 的 TabContentHost 里切换。 -->
+                    <TabView
+                        x:Name="ShellTabView"
+                        Grid.Column="0"
+                        Margin="12,0,8,0"
+                        MaxWidth="520"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        TabWidthMode="SizeToContent"
+                        CanReorderTabs="True"
+                        IsAddTabButtonVisible="True"
+                        AddTabButtonClick="ShellTabView_AddTabButtonClick"
+                        TabCloseRequested="ShellTabView_TabCloseRequested"
+                        SelectionChanged="ShellTabView_SelectionChanged"
+                        TitleBar.IsDragRegion="False">
+                        <TabView.Resources>
+                            <!-- 标题栏里不需要 TabView 自带的面板底色与底部横线 -->
+                            <SolidColorBrush x:Key="TabViewBackground" Color="Transparent" />
+                            <SolidColorBrush x:Key="TabViewBorderBrush" Color="Transparent" />
+                            <!-- 标签头也走玻璃：未选中透明、悬停淡蓝、选中 30% 强调蓝，
+                                 否则默认的 Fluent 浅色块会在深色玻璃底上「格格不入」 -->
+                            <SolidColorBrush x:Key="TabViewItemHeaderBackground" Color="Transparent" />
+                            <SolidColorBrush x:Key="TabViewItemHeaderBackgroundPointerOver" Color="#2661B5EF" />
+                            <SolidColorBrush x:Key="TabViewItemHeaderBackgroundSelected" Color="#4D61B5EF" />
+                            <SolidColorBrush x:Key="TabViewItemHeaderBackgroundPressed" Color="#6661B5EF" />
+                            <Thickness x:Key="TabViewHeaderPadding">0</Thickness>
+                            <Thickness x:Key="TabViewItemHeaderPadding">10,2,4,2</Thickness>
+                            <x:Double x:Key="TabViewItemMinHeight">30</x:Double>
+                            <x:Double x:Key="TabViewItemMaxWidth">220</x:Double>
+                        </TabView.Resources>
+                        <TabView.KeyboardAccelerators>
+                            <KeyboardAccelerator Key="T" Modifiers="Control" Invoked="NewTabAccelerator_Invoked" />
+                            <KeyboardAccelerator Key="W" Modifiers="Control" Invoked="CloseTabAccelerator_Invoked" />
+                            <KeyboardAccelerator Key="Tab" Modifiers="Control" Invoked="NextTabAccelerator_Invoked" />
+                        </TabView.KeyboardAccelerators>
+                    </TabView>
+
+                    <StackPanel
+                        x:Name="TitleRightPanel"
+                        Grid.Column="1"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="0,0,4,0"
+                        Spacing="6">
+
+                        <Grid
+                            x:Name="TitleSearchArea"
+                            Width="240"
+                            Margin="0,0,2,0">
+                            <AutoSuggestBox
+                                x:Name="SearchBox"
+                                MinWidth="0"
+                                PlaceholderText="搜索工具、设置..."
+                                l:Uids.Uid="MainWindow_SearchPlaceholder"
+                                QueryIcon="Find"
+                                VerticalAlignment="Center"
+                                TitleBar.IsDragRegion="False"
+                                GotFocus="SearchBox_GotFocus"
+                                LostFocus="SearchBox_LostFocus"
+                                TextChanged="SearchBox_TextChanged"
+                                QuerySubmitted="SearchBox_QuerySubmitted" />
+                            <Popup
+                                x:Name="SearchPopup"
+                                VerticalOffset="32"
+                                GettingFocus="SearchPopup_GettingFocus">
+                                <Popup.Transitions>
+                                    <TransitionCollection>
+                                        <PopupThemeTransition />
+                                    </TransitionCollection>
+                                </Popup.Transitions>
+                                <Border
+                                    x:Name="SearchPopupBorder"
+                                    Width="318"
+                                    MaxHeight="400"
+                                    Background="{ThemeResource AcrylicBackgroundFillColorDefaultBrush}"
+                                    BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="8"
+                                    Padding="4">
+                                    <ListView
+                                        x:Name="SearchListView"
+                                        SelectionMode="Single"
+                                        IsItemClickEnabled="True"
+                                        KeyDown="SearchListView_KeyDown"
+                                        ItemClick="SearchListView_ItemClick">
+                                        <ListView.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid ColumnSpacing="12" Padding="4,6">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="32" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <Border
+                                                        Width="32"
+                                                        Height="32"
+                                                        Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                                                        CornerRadius="8">
+                                                        <Grid>
+                                                            <Image
+                                                                Width="24" Height="24"
+                                                                Stretch="Uniform"
+                                                                Source="{Binding IconPath}"
+                                                                Visibility="{Binding HasIconPath, Converter={StaticResource IconPathToVisibility}}" />
+                                                            <Image
+                                                                Width="24" Height="24"
+                                                                Stretch="Uniform"
+                                                                Source="{Binding IconSource}"
+                                                                Visibility="{Binding HasIconSource, Converter={StaticResource IconPathToVisibility}}" />
+                                                            <FontIcon
+                                                                FontSize="14"
+                                                                HorizontalAlignment="Center"
+                                                                VerticalAlignment="Center"
+                                                                Glyph="{Binding Glyph}"
+                                                                Visibility="{Binding HasGlyphFallback, Converter={StaticResource IconPathToVisibility}}" />
+                                                        </Grid>
+                                                    </Border>
+
+                                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
+                                                        <TextBlock
+
+                                                            FontSize="14"
+                                                            FontWeight="SemiBold"
+                                                            MaxLines="1"
+                                                            Text="{Binding Title}"
+                                                            TextTrimming="CharacterEllipsis" />
+                                                        <TextBlock
+
+                                                            FontSize="12"
+                                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                            MaxLines="1"
+                                                            Text="{Binding Subtitle}"
+                                                            TextTrimming="CharacterEllipsis" />
+                                                    </StackPanel>
+
+                                                    <Border
+                                                        Grid.Column="2"
+                                                        Style="{StaticResource StatusPillStyle}"
+                                                        VerticalAlignment="Center">
+                                                        <TextBlock
+
+                                                            FontSize="12"
+                                                            Text="{Binding KindText}" />
+                                                    </Border>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ListView.ItemTemplate>
+                                    </ListView>
+                                </Border>
+                            </Popup>
+                        </Grid>
+
+                        <StackPanel
+                            x:Name="TitleActionButtons"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center"
+                            Spacing="6">
+                            <Button
+                                x:Name="NewbieTutorialButton"
+                                Click="NewbieTutorialButton_Click"
+                                Width="34" Height="30"
+                                Padding="0"
+                                BorderThickness="0"
+                                Background="Transparent"
+                                ToolTipService.ToolTip="新手教程"
+                                AutomationProperties.Name="新手教程"
+                                TitleBar.IsDragRegion="False"
+                                l:Uids.Uid="MainWindow_NewbieTutorialButton">
+                                <FontIcon FontSize="14" Glyph="&#xE7BE;" />
+                            </Button>
+
+                            <Button
+                                x:Name="DownloadQueueButton"
+                                Click="DownloadQueueButton_Click"
+                                Width="34" Height="30"
+                                Padding="0"
+                                BorderThickness="0"
+                                Background="Transparent"
+                                AutomationProperties.Name="下载队列"
+                                TitleBar.IsDragRegion="False">
+                                <Grid>
+                                    <FontIcon FontSize="14" Glyph="&#xE896;" />
+                                    <InfoBadge
+                                        x:Name="DownloadQueueBadge"
+                                        Value="0"
+                                        Visibility="Collapsed"
+                                        VerticalAlignment="Top"
+                                        HorizontalAlignment="Right"
+                                        Margin="0,-4,-4,0" />
+                                </Grid>
+                            </Button>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </TitleBar.Content>
+        </TitleBar>
+
+        <StackPanel Grid.Row="1">
+            <controls:UpdateBanner x:Name="UpdateBanner" />
+            <InfoBar
+                x:Name="ToolUpdateToast"
+                IsClosable="True"
+                IsOpen="False" />
+            <InfoBar
+                x:Name="SafeModeBar"
+                AutomationProperties.AutomationId="SafeModeBar"
+                Severity="Warning"
+                IsOpen="False"
+                IsClosable="False" />
+        </StackPanel>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- 商店式图标菜单（“图标菜单”导航布局）：默认折叠，只在 NavLayoutMode=rail 时显示。
+                 菜单项与选中状态都由 MainWindow.NavRail.cs 从 NavView 同步，避免维护两份导航状态。 -->
+            <controls:NavRail
+                x:Name="NavRail"
+                Grid.Column="0"
+                Width="88"
+                Visibility="Collapsed" />
+
+            <Grid Grid.Column="1">
+
+            <NavigationView
+                x:Name="NavView"
+                CompactModeThresholdWidth="0"
+                ExpandedModeThresholdWidth="600"
+                IsBackButtonVisible="Collapsed"
+                IsPaneToggleButtonVisible="False"
+                OpenPaneLength="200"
+                SelectionChanged="NavView_SelectionChanged">
+                <NavigationView.Resources>
+                    <SolidColorBrush x:Key="NavigationViewContentBackground" Color="Transparent" />
+                    <!-- 侧栏用「深空玻璃」而不是纯色底：留 45% 透明度让窗口材质（壁纸/桌面）
+                         透上来，同时保证图标文字有足够对比度。纯不透明黑底会把整窗压成死黑（实测）。 -->
+                    <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="#C7101E24" />
+                </NavigationView.Resources>
+                <NavigationView.MenuItems>
+                    <NavigationViewItem Content="首页" Tag="home" l:Uids.Uid="MainWindow_NavHome"
+                                        AutomationProperties.AutomationId="NavHome">
+                        <NavigationViewItem.Icon>
+                            <FontIcon Glyph="&#xE80F;" />
+                        </NavigationViewItem.Icon>
+                    </NavigationViewItem>
+                    <NavigationViewItem Content="硬件信息" Tag="hardware" l:Uids.Uid="MainWindow_NavHardware">
+                        <NavigationViewItem.Icon>
+                            <FontIcon Glyph="&#xE977;" FontWeight="Bold" />
+                        </NavigationViewItem.Icon>
+                    </NavigationViewItem>
+                    <NavigationViewItem Content="内置" Tag="builtin" l:Uids.Uid="MainWindow_NavBuiltin">
+                        <NavigationViewItem.Icon>
+                            <FontIcon Glyph="&#xE90F;" FontWeight="Bold" />
+                        </NavigationViewItem.Icon>
+                    </NavigationViewItem>
+                    <NavigationViewItem Content="性能测试" Tag="benchmark" l:Uids.Uid="MainWindow_NavBenchmark">
+                        <NavigationViewItem.Icon>
+                            <FontIcon Glyph="&#xE9D9;" FontWeight="Bold" />
+                        </NavigationViewItem.Icon>
+                    </NavigationViewItem>
+                    <NavigationViewItem x:Name="CommunityNavItem" Content="插件" Tag="community" l:Uids.Uid="MainWindow_NavCommunity">
+                        <NavigationViewItem.Icon>
+                            <FontIcon Glyph="&#xE779;" FontWeight="Bold" />
+                        </NavigationViewItem.Icon>
+                    </NavigationViewItem>
+                    <NavigationViewItem x:Name="AiAssistantNavItem" Content="AI 助手" Tag="ai-assistant" l:Uids.Uid="MainWindow_NavAiAssistant">
+                        <NavigationViewItem.Icon><FontIcon Glyph="&#xE99A;" /></NavigationViewItem.Icon>
+                    </NavigationViewItem>
+                </NavigationView.MenuItems>
+                <!-- 内容区由 MainWindow.Tabs.cs 在构造时换成标签宿主（Border + 当前标签的 Frame），
+                     每个标签各自持有独立的 Frame 与导航栈。 -->
+            </NavigationView>
+            </Grid>
+        </Grid>
+
+        <!-- 节日彩蛋：全窗氛围层，ZIndex 位于内容之上、启动页(9999)之下；
+             根节点不参与命中测试，不会挡住标题栏拖动或工具卡点击。 -->
+        <controls:FestivalOverlay
+            x:Name="FestivalLayer"
+            Grid.RowSpan="3"
+            Canvas.ZIndex="9000"
+            Visibility="Collapsed" />
+
+        <!-- 全窗特效是覆盖层，必须给用户一个明确的手动关闭入口；
+             只收粒子/装饰，首页的节日徽章与元旦倒计时不受影响。 -->
+        <Button x:Name="FestivalEffectCloseButton"
+                Grid.RowSpan="3" Canvas.ZIndex="9001"
+                HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,20,16"
+                Visibility="Collapsed" Click="FestivalEffectClose_Click"
+                Padding="12,6" CornerRadius="16" BorderThickness="1"
+                Background="{ThemeResource ControlFillColorSecondaryBrush}"
+                BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                FontSize="12" AutomationProperties.Name="关闭节日特效"
+                ToolTipService.ToolTip="收起全窗节日动画，节日徽章和倒计时保留">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <FontIcon Glyph="&#xE711;" FontSize="12"/>
+                <TextBlock Text="关闭特效"/>
+            </StackPanel>
+        </Button>
+    </Grid>
+</Window>
